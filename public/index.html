@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HME Studio — iCloud Hide My Email Generator</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📧</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">✦</span>
+        <div>
+          <h1>HME Studio</h1>
+          <p>iCloud Hide My Email — bulk generator</p>
+        </div>
+      </div>
+      <div id="account" class="account hidden">
+        <span class="dot"></span>
+        <div>
+          <strong id="acct-email">—</strong>
+          <small id="acct-usage">—</small>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>1 · Session</h2>
+        <p class="hint">
+          Paste the <code>Cookie</code> header from a logged-in
+          <a href="https://www.icloud.com" target="_blank" rel="noreferrer">icloud.com</a>
+          tab (DevTools → Network → any request → Request Headers → Cookie). Requires iCloud+.
+        </p>
+        <textarea id="cookie" rows="4" placeholder="X-APPLE-WEBAUTH-USER=...; X-APPLE-WEBAUTH-TOKEN=...; ..."></textarea>
+        <div class="row">
+          <button id="verify" class="btn">Verify session</button>
+          <span id="verify-status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2 · Generate</h2>
+        <div class="grid">
+          <label>
+            Count
+            <input id="count" type="number" min="1" max="750" value="5" />
+          </label>
+          <label>
+            Label
+            <input id="label" type="text" value="Generated" placeholder="e.g. shop signups" />
+          </label>
+          <label>
+            Note
+            <input id="note" type="text" placeholder="optional" />
+          </label>
+          <label>
+            Delay (ms)
+            <input id="delay" type="number" min="0" max="5000" value="300" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="run" class="btn primary" disabled>Generate addresses</button>
+          <button id="stop" class="btn ghost hidden">Stop</button>
+          <div class="progress hidden" id="progress-wrap">
+            <div class="bar" id="bar"></div>
+          </div>
+          <span id="run-status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="panel results">
+        <div class="results-head">
+          <h2>3 · Results <span id="count-badge" class="badge">0</span></h2>
+          <div class="row">
+            <button id="copy" class="btn small" disabled>Copy all</button>
+            <button id="csv" class="btn small" disabled>Export CSV</button>
+            <button id="clear" class="btn small ghost" disabled>Clear</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Email</th>
+                <th>Label</th>
+                <th>Created</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr class="empty">
+                <td colspan="5">No addresses yet. Verify a session and hit generate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Cookies stay in your browser and are sent only to your own server, which proxies Apple.</span>
+      <span>Unofficial tool · not affiliated with Apple.</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
